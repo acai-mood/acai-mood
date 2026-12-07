@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açaí Mood — Batata Recheada e Açaí na Garrafa | Araxá - MG</title>
+<meta name="description" content="Açaí Mood — Batata recheada de 500 ml e açaí na garrafa. Monte seu pedido e envie pelo WhatsApp. Rua Cida Diniz Carneiro, 140 B, Araxá - MG.">
+<style>
+:root{--roxo:#6a1b9a;--roxo2:#8e24aa;--roxo-claro:#f3e5f5;--amarelo:#fff3a3;--texto:#2b2b2b;--cinza:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#faf7fb}
+header{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;padding:22px 16px 18px;text-align:center}
+.logo{font-size:34px;font-weight:900;letter-spacing:.5px;line-height:1}
+.logo span{color:#ffd54f}
+header p{margin:6px 0 0;font-size:15px;opacity:.95}
+header .info{font-size:13px;margin-top:8px;opacity:.9}
+header a{color:#fff}
+.hero{max-width:960px;margin:16px auto 0;padding:0 12px;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #eadcf0;border-radius:16px;overflow:hidden}
+.hero img{width:180px;height:150px;object-fit:cover;object-position:center;flex:none}
+.hero div{padding:12px 12px 12px 0}
+.hero h1{font-size:20px;margin:0 0 6px;color:var(--roxo)}
+.hero p{margin:0;font-size:14px;color:var(--cinza)}
+main{max-width:960px;margin:0 auto;padding:8px 12px 180px}
+h2{color:var(--roxo);font-size:22px;margin:26px 0 4px;border-bottom:3px solid var(--roxo);padding-bottom:6px}
+.sub{color:var(--cinza);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #eadcf0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .foto{background:#fff;display:flex;align-items:center;justify-content:center;padding:10px 10px 0;min-height:150px}
+.card .foto img{max-width:100%;max-height:150px;object-fit:contain}
+.card.acai .foto{min-height:200px}
+.card.acai .foto img{max-height:200px}
+.card .corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:17px}
+.card .desc{font-size:13px;color:var(--cinza);margin:0}
+.preco{font-size:18px;font-weight:800;color:var(--roxo)}
+label{font-size:13px;font-weight:700}
+select,input[type=text],textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:10px;font-size:14px;font-family:inherit}
+textarea{min-height:52px;resize:vertical}
+.adicionais{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;font-weight:400}
+.adicionais label{font-weight:400;display:flex;gap:6px;align-items:center}
+.qtd{display:flex;align-items:center;gap:10px}
+.qtd button{width:34px;height:34px;border-radius:50%;border:1px solid var(--roxo);background:#fff;color:var(--roxo);font-size:18px;font-weight:800;cursor:pointer}
+.qtd b{font-size:16px;min-width:20px;text-align:center}
+.add{background:var(--roxo);color:#fff;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:auto}
+.add:hover{background:var(--roxo2)}
+#sacola-bar{position:fixed;left:0;right:0;bottom:56px;background:var(--roxo);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:9999}
+/* O selo "Powered by Netlify" fica fixo no canto inferior direito e cobria o botão "Ver sacola": a barra da sacola fica acima dele, e tentamos esconder o selo */
+iframe[title*="Netlify"],a[href*="netlify.com"] .netlify-badge,#netlify-badge,.netlify-badge{display:none!important}
+#sacola-bar button{background:#fff;color:var(--roxo);border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
+#sacola-bar button:disabled{opacity:.5;cursor:not-allowed}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10001;overflow:auto}
+.modal.aberto{display:block}
+.painel{background:#fff;max-width:640px;margin:24px auto;border-radius:16px;padding:18px}
+.painel h2{border:0;margin:0 0 10px}
+.item-sacola{border:1px solid #eadcf0;border-radius:12px;padding:10px;margin-bottom:8px;font-size:14px}
+.item-sacola .obs{background:var(--amarelo);border-left:4px solid #f9a825;padding:6px 8px;margin-top:6px;font-weight:700}
+.item-sacola button{background:none;border:0;color:#c62828;cursor:pointer;font-size:13px;padding:0}
+.total{font-size:19px;font-weight:800;color:var(--roxo);text-align:right;margin:10px 0}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px;border:0}
+.btn-whats{background:#25d366;color:#fff}
+.btn-print{background:var(--roxo);color:#fff}
+.btn-fechar{background:#eee;color:#333}
+#comanda{border:2px dashed var(--roxo);border-radius:12px;padding:14px;margin-top:12px;font-size:14px}
+#comanda h3{text-align:center;margin:0 0 4px;color:var(--roxo)}
+#comanda .obs{background:var(--amarelo);border-left:4px solid #f9a825;padding:6px 8px;margin:6px 0;font-weight:700}
+.posters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.posters img{width:100%;border-radius:12px;border:1px solid #eadcf0}
+footer{text-align:center;color:var(--cinza);font-size:13px;padding:20px}
+@media(max-width:560px){.hero img{width:130px;height:120px}.posters{grid-template-columns:1fr}}
+@media print{
+  body *{visibility:hidden}
+  #print-area,#print-area *{visibility:visible}
+  #print-area{position:absolute;left:0;top:0;width:80mm;font-size:13px}
+}
+#print-area{display:none}
+@media print{#print-area{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Açaí <span>Mood</span> 💜</div>
+  <p>O seu mood favorito! Batata recheada e açaí na garrafa, feitos com carinho e muito sabor.</p>
+  <div class="info">📍 Rua Cida Diniz Carneiro, 140 B — Araxá - MG &nbsp;•&nbsp; Instagram <a href="https://www.instagram.com/acai.mood_10" target="_blank" rel="noopener">@acai.mood_10</a></div>
+</header>
+
+<div class="hero">
+  <img src="img/hero-batata.jpg" alt="Batata recheada na marmitinha com a tampa ao lado">
+  <div>
+    <h1>Monte seu pedido aqui e envie pelo WhatsApp</h1>
+    <p>Escolha o sabor, os adicionais, a quantidade e escreva sua observação. O pedido chega pronto no nosso WhatsApp.</p>
+  </div>
+</div>
+
+<main>
+  <h2>🥔 Batatas Recheadas</h2>
+  <p class="sub">Batata recheada de 500 ml, feita com carinho. — R$ 25,00 cada</p>
+  <div class="grid" id="grid-batatas"></div>
+
+  <h2>🥣 Açaí na Garrafa — Tradicional</h2>
+  <p class="sub">Cremoso, geladinho e feito com muito amor! — R$ 20,00 cada</p>
+  <div class="grid" id="grid-tradicional"></div>
+
+  <h2>🥣 Açaí na Garrafa — Especial</h2>
+  <p class="sub">Cremoso, geladinho e feito com muito amor! — R$ 23,00 cada</p>
+  <div class="grid" id="grid-especial"></div>
+
+  <h2>📋 Cardápio completo</h2>
+  <p class="sub">As fotos do nosso cardápio, do jeito que o pedido chega aí.</p>
+  <div class="posters">
+    <img src="img/cardapio-batata.jpg" alt="Cardápio de batata recheada Açaí Mood">
+    <img src="img/cardapio-acai.jpg" alt="Cardápio de açaí na garrafa Açaí Mood">
+  </div>
+</main>
+
+<footer>Açaí Mood — Rua Cida Diniz Carneiro, 140 B, Araxá - MG — @acai.mood_10 — Peça pelo WhatsApp (34) 98435-0673</footer>
+
+<div id="sacola-bar">
+  <div><strong id="bar-itens">Sacola vazia</strong><br><span id="bar-total">Total: R$ 0,00</span></div>
+  <button id="btn-ver-sacola" disabled>Ver sacola</button>
+</div>
+
+<div class="modal" id="modal-sacola" role="dialog" aria-label="Sacola">
+  <div class="painel">
+    <h2>🛍️ Sua sacola</h2>
+    <div id="itens-sacola"></div>
+    <div class="total" id="total-sacola">Total: R$ 0,00</div>
+    <label>Seu nome<br><input type="text" id="nome" placeholder="Ex.: Maria"></label><br><br>
+    <label>Retirada ou entrega?<br>
+      <select id="modo"><option value="Retirada">Retirada no local</option><option value="Entrega">Entrega</option></select>
+    </label><br><br>
+    <label>Endereço (só se for entrega)<br><input type="text" id="endereco" placeholder="Rua, número, bairro"></label><br><br>
+    <label>Pagamento<br>
+      <select id="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão na entrega</option><option>Cartão na retirada</option></select>
+    </label>
+    <button class="btn btn-print" id="btn-revisar">Revisar comanda</button>
+    <div id="comanda" style="display:none"></div>
+    <button class="btn btn-whats" id="btn-whats" style="display:none">Enviar pedido pelo WhatsApp</button>
+    <button class="btn btn-print" id="btn-print" style="display:none">🖨️ Imprimir comanda</button>
+    <button class="btn btn-fechar" id="btn-fechar">Fechar</button>
+  </div>
+</div>
+
+<div id="print-area"></div>
+
+<script>
+var WHATS = "5534984350673";
+var BATATAS = [
+ {id:"frango-catupiry", nome:"Frango Catupiry", img:"img/batata-frango-catupiry.jpg", preco:25},
+ {id:"calabresa-queijo", nome:"Calabresa com Queijo", img:"img/batata-calabresa-queijo.jpg", preco:25},
+ {id:"bacon-cheddar", nome:"Bacon com Cheddar", img:"img/batata-bacon-cheddar.jpg", preco:25},
+ {id:"carne-moida-queijo", nome:"Carne Moída com Queijo", img:"img/batata-carne-moida-queijo.jpg", preco:25},
+ {id:"quatro-queijos", nome:"Quatro Queijos", img:"img/batata-quatro-queijos.jpg", preco:25},
+ {id:"strogonoff-carne", nome:"Strogonoff de Carne", img:"img/batata-strogonoff-carne.jpg", preco:25},
+ {id:"strogonoff-frango", nome:"Strogonoff de Frango", img:"img/batata-strogonoff-frango.jpg", preco:25},
+ {id:"frango-bacon-cheddar", nome:"Frango, Bacon e Cheddar", img:"img/batata-frango-bacon-cheddar.jpg", preco:25},
+ {id:"moda-da-casa", nome:"À Moda da Casa", img:"img/batata-moda-da-casa.jpg", preco:25}
+];
+var TRAD = [
+ {id:"tradicional", nome:"Açaí Tradicional", img:"img/acai-tradicional.jpg", preco:20},
+ {id:"morango", nome:"Açaí com Morango", img:"img/acai-morango.jpg", preco:20},
+ {id:"maracuja", nome:"Açaí com Maracujá", img:"img/acai-maracuja.jpg", preco:20},
+ {id:"nutella", nome:"Açaí com Nutella", img:"img/acai-nutella.jpg", preco:20},
+ {id:"pacoca", nome:"Açaí com Paçoca", img:"img/acai-pacoca.jpg", preco:20}
+];
+var ESP = [
+ {id:"morango-nutella", nome:"Açaí com Morango e Nutella", img:"img/acai-morango-nutella.jpg", preco:23},
+ {id:"ninho-nutella", nome:"Açaí com Ninho e Nutella", img:"img/acai-ninho-nutella.jpg", preco:23},
+ {id:"oreo-nutella", nome:"Açaí com Oreo e Nutella", img:"img/acai-oreo-nutella.jpg", preco:23},
+ {id:"morango-ninho", nome:"Açaí com Morango e Ninho", img:"img/acai-morango-ninho.jpg", preco:23},
+ {id:"maracuja-nutella", nome:"Açaí com Maracujá e Nutella", img:"img/acai-maracuja-nutella.jpg", preco:23}
+];
+var ADIC = [
+ {nome:"Catupiry", preco:5},{nome:"Cheddar", preco:5},{nome:"Bacon", preco:5},
+ {nome:"Batata Palha", preco:3},{nome:"Milho", preco:3},{nome:"Azeitona", preco:3}
+];
+var sacola = [];
+try{ var salva = JSON.parse(localStorage.getItem("acai-mood-sacola") || "[]"); if(Array.isArray(salva)) sacola = salva.filter(function(it){ return it && it.nome && it.preco; }); }catch(e){ sacola = []; }
+function brl(v){ return "R$ " + v.toFixed(2).replace(".", ","); }
+function card(p, tipo){
+  var div = document.createElement("div");
+  div.className = "card" + (tipo === "batata" ? "" : " acai");
+  var desc = tipo === "batata" ? "Batata recheada de 500 ml, feita com carinho." : "Cremoso, geladinho e feito com muito amor!";
+  var adicHtml = "";
+  if(tipo === "batata"){
+    adicHtml = '<label>Adicionais</label><div class="adicionais">' + ADIC.map(function(a,i){
+      return '<label><input type="checkbox" data-adic="'+i+'"> '+a.nome+' <span style="white-space:nowrap">(+'+brl(a.preco)+')</span></label>';
+    }).join("") + '</div>';
+  }
+  div.innerHTML =
+    '<div class="foto"><img src="'+p.img+'" alt="'+p.nome+'" loading="eager" decoding="async"></div>' +
+    '<div class="corpo"><h3>'+p.nome+'</h3><p class="desc">'+desc+'</p>' +
+    '<div class="preco">'+brl(p.preco)+'</div>' + adicHtml +
+    '<label>Observação<br><textarea placeholder="Ex.: sem cebola, bem caprichado"></textarea></label>' +
+    '<div class="qtd"><button type="button" class="menos">−</button><b>1</b><button type="button" class="mais">+</button><span>unidade(s)</span></div>' +
+    '<button class="add">Adicionar à sacola</button></div>';
+  var qtd = 1, qtdEl = div.querySelector(".qtd b");
+  div.querySelector(".menos").onclick = function(){ if(qtd>1){qtd--; qtdEl.textContent=qtd;} };
+  div.querySelector(".mais").onclick = function(){ qtd++; qtdEl.textContent=qtd; };
+  div.querySelector(".add").onclick = function(){
+    var adics = [];
+    div.querySelectorAll("[data-adic]").forEach(function(cb){
+      if(cb.checked) adics.push(ADIC[+cb.getAttribute("data-adic")]);
+    });
+    var obs = div.querySelector("textarea").value.trim();
+    sacola.push({nome:p.nome, preco:p.preco, qtd:qtd, adics:adics, obs:obs});
+    div.querySelector("textarea").value = "";
+    div.querySelectorAll("[data-adic]").forEach(function(cb){ cb.checked=false; });
+    qtd = 1; qtdEl.textContent = "1";
+    atualizar();
+    alert(p.nome + " adicionado à sacola!");
+  };
+  return div;
+}
+BATATAS.forEach(function(p){ document.getElementById("grid-batatas").appendChild(card(p,"batata")); });
+TRAD.forEach(function(p){ document.getElementById("grid-tradicional").appendChild(card(p,"acai")); });
+ESP.forEach(function(p){ document.getElementById("grid-especial").appendChild(card(p,"acai")); });
+function total(){
+  var t = 0;
+  sacola.forEach(function(it){
+    var a = 0; it.adics.forEach(function(x){ a += x.preco; });
+    t += (it.preco + a) * it.qtd;
+  });
+  return t;
+}
+function atualizar(){
+  try{ localStorage.setItem("acai-mood-sacola", JSON.stringify(sacola)); }catch(e){}
+  var n = 0; sacola.forEach(function(it){ n += it.qtd; });
+  document.getElementById("bar-itens").textContent = n === 0 ? "Sacola vazia" : n + (n===1?" item":" itens") + " na sacola";
+  document.getElementById("bar-total").textContent = "Total: " + brl(total());
+  document.getElementById("btn-ver-sacola").disabled = sacola.length === 0;
+  var box = document.getElementById("itens-sacola");
+  box.innerHTML = "";
+  sacola.forEach(function(it, idx){
+    var d = document.createElement("div"); d.className = "item-sacola";
+    var a = it.adics.length ? "<br>Adicionais: " + it.adics.map(function(x){ return x.nome + " (+"+brl(x.preco)+")"; }).join(", ") : "";
+    var sub = 0; it.adics.forEach(function(x){ sub += x.preco; });
+    d.innerHTML = "<strong>"+it.qtd+"x "+it.nome+"</strong> — "+brl((it.preco+sub)*it.qtd) + a +
+      (it.obs ? '<div class="obs">OBS: '+it.obs.replace(/</g,"&lt;")+'</div>' : "") +
+      ' <button type="button">Remover</button>';
+    d.querySelector("button").onclick = function(){ sacola.splice(idx,1); atualizar(); };
+    box.appendChild(d);
+  });
+  document.getElementById("total-sacola").textContent = "Total: " + brl(total());
+}
+function mensagem(){
+  var nome = document.getElementById("nome").value.trim() || "Cliente";
+  var modo = document.getElementById("modo").value;
+  var end = document.getElementById("endereco").value.trim();
+  var pag = document.getElementById("pagamento").value;
+  var linhas = ["*NOVO PEDIDO — AÇAÍ MOOD*",""];
+  sacola.forEach(function(it){
+    var a = 0; it.adics.forEach(function(x){ a += x.preco; });
+    linhas.push("• " + it.qtd + "x " + it.nome + " — " + brl((it.preco+a)*it.qtd));
+    if(it.adics.length) linhas.push("  Adicionais: " + it.adics.map(function(x){ return x.nome; }).join(", "));
+    if(it.obs) linhas.push("  OBS: " + it.obs);
+  });
+  linhas.push("", "*Total: " + brl(total()) + "*", "", "Nome: " + nome, modo + (modo==="Entrega" && end ? ": " + end : ""), "Pagamento: " + pag);
+  return linhas.join("\n");
+}
+function comandaHtml(){
+  var nome = document.getElementById("nome").value.trim() || "Cliente";
+  var modo = document.getElementById("modo").value;
+  var end = document.getElementById("endereco").value.trim();
+  var pag = document.getElementById("pagamento").value;
+  var h = "<h3>AÇAÍ MOOD</h3><div style='text-align:center'>Rua Cida Diniz Carneiro, 140 B — Araxá - MG<br>" + new Date().toLocaleString("pt-BR") + "</div><hr>";
+  sacola.forEach(function(it){
+    var a = 0; it.adics.forEach(function(x){ a += x.preco; });
+    h += "<div><strong>"+it.qtd+"x "+it.nome+"</strong> — "+brl((it.preco+a)*it.qtd)+"</div>";
+    if(it.adics.length) h += "<div>Adicionais: " + it.adics.map(function(x){ return x.nome; }).join(", ") + "</div>";
+    if(it.obs) h += '<div class="obs">OBS: '+it.obs.replace(/</g,"&lt;")+'</div>';
+  });
+  h += "<hr><div><strong>Total: "+brl(total())+"</strong></div><div>Nome: "+nome.replace(/</g,"&lt;")+"</div><div>"+modo+(modo==="Entrega" && end ? ": "+end.replace(/</g,"&lt;") : "")+"</div><div>Pagamento: "+pag+"</div>";
+  return h;
+}
+document.getElementById("btn-ver-sacola").onclick = function(){
+  atualizar();
+  document.getElementById("comanda").style.display = "none";
+  document.getElementById("btn-whats").style.display = "none";
+  document.getElementById("btn-print").style.display = "none";
+  document.getElementById("modal-sacola").classList.add("aberto");
+};
+document.getElementById("btn-fechar").onclick = function(){ document.getElementById("modal-sacola").classList.remove("aberto"); };
+document.getElementById("btn-revisar").onclick = function(){
+  if(sacola.length === 0){ alert("Sua sacola está vazia."); return; }
+  var c = document.getElementById("comanda");
+  c.innerHTML = comandaHtml();
+  c.style.display = "block";
+  document.getElementById("btn-whats").style.display = "block";
+  document.getElementById("btn-print").style.display = "block";
+  c.scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("btn-whats").onclick = function(){
+  window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(mensagem()), "_blank");
+};
+document.getElementById("btn-print").onclick = function(){
+  document.getElementById("print-area").innerHTML = comandaHtml();
+  window.print();
+};
+atualizar();
+</script>
+</body>
+</html>
