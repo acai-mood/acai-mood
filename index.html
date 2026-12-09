@@ -128,7 +128,7 @@ footer{text-align:center;color:var(--cinza);font-size:13px;padding:20px}
     <label>Retirada ou entrega?<br>
       <select id="modo"><option value="Retirada em Araxá">Retirada no local — Araxá</option><option value="Entrega em Araxá">Entrega em Araxá</option><option value="Campos Altos">Para levar para Campos Altos</option></select>
     </label><br><br>
-    <label>Endereço (só se for entrega em Araxá)<br><input type="text" id="endereco" placeholder="Rua, número, bairro"></label><br><br>
+    <label>Endereço (só se for entrega)<br><input type="text" id="endereco" placeholder="Rua, número, bairro, cidade"></label><br><br>
     <label>Pagamento<br>
       <select id="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão na entrega</option><option>Cartão na retirada</option></select>
     </label>
@@ -254,7 +254,7 @@ function mensagem(){
     if(it.adics.length) linhas.push("  Adicionais: " + it.adics.map(function(x){ return x.nome; }).join(", "));
     if(it.obs) linhas.push("  OBS: " + it.obs);
   });
-  linhas.push("", "*Total dos itens: " + brl(total()) + "*", "Taxa de entrega: a combinar no WhatsApp", "", "Nome: " + nome, modo + (modo==="Entrega em Araxá" && end ? ": " + end : ""), "Pagamento: " + pag);
+  linhas.push("", "*Total dos itens: " + brl(total()) + "*", "Taxa de entrega: a combinar no WhatsApp", "", "Nome: " + nome, modo + (modo!=="Retirada em Araxá" && end ? ": " + end : ""), "Pagamento: " + pag);
   return linhas.join("\n");
 }
 function comandaHtml(){
@@ -269,7 +269,7 @@ function comandaHtml(){
     if(it.adics.length) h += "<div>Adicionais: " + it.adics.map(function(x){ return x.nome; }).join(", ") + "</div>";
     if(it.obs) h += '<div class="obs">OBS: '+it.obs.replace(/</g,"&lt;")+'</div>';
   });
-  h += "<hr><div><strong>Total dos itens: "+brl(total())+"</strong></div><div>Taxa de entrega: a combinar no WhatsApp</div><div>Nome: "+nome.replace(/</g,"&lt;")+"</div><div>"+modo+(modo==="Entrega em Araxá" && end ? ": "+end.replace(/</g,"&lt;") : "")+"</div><div>Pagamento: "+pag+"</div>";
+  h += "<hr><div><strong>Total dos itens: "+brl(total())+"</strong></div><div>Taxa de entrega: a combinar no WhatsApp</div><div>Nome: "+nome.replace(/</g,"&lt;")+"</div><div>"+modo+(modo!=="Retirada em Araxá" && end ? ": "+end.replace(/</g,"&lt;") : "")+"</div><div>Pagamento: "+pag+"</div>";
   return h;
 }
 document.getElementById("btn-ver-sacola").onclick = function(){
