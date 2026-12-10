@@ -21,6 +21,12 @@ header a{color:#fff}
 .hero h1{font-size:20px;margin:0 0 6px;color:var(--roxo)}
 .hero p{margin:0;font-size:14px;color:var(--cinza)}
 main{max-width:960px;margin:0 auto;padding:8px 12px 180px}
+.secao{background:#fff;border:1px solid #eadcf0;border-radius:16px;margin:18px 0 0;padding:0 12px 12px}
+.secao summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 2px 6px;color:var(--roxo);font-size:20px;font-weight:800}
+.secao summary::-webkit-details-marker{display:none}
+.secao summary .seta{font-size:15px;transition:transform .2s}
+.secao[open ] summary .seta{transform:rotate(180deg)}
+.secao .sub{margin:0 0 12px}
 h2{color:var(--roxo);font-size:22px;margin:26px 0 4px;border-bottom:3px solid var(--roxo);padding-bottom:6px}
 .sub{color:var(--cinza);font-size:14px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
@@ -92,17 +98,23 @@ footer{text-align:center;color:var(--cinza);font-size:13px;padding:20px}
 </div>
 
 <main>
-  <h2>🥔 Batatas Recheadas</h2>
-  <p class="sub">Batata recheada de 500 ml, feita com carinho. — R$ 25,00 cada</p>
-  <div class="grid" id="grid-batatas"></div>
+  <details class="secao">
+    <summary><span>🥔 Batatas Recheadas</span><span class="seta">▼</span></summary>
+    <p class="sub">Batata recheada de 500 ml, feita com carinho. — R$ 25,00 cada</p>
+    <div class="grid" id="grid-batatas"></div>
+  </details>
 
-  <h2>🥣 Açaí na Garrafa — Tradicional</h2>
-  <p class="sub">Cremoso, geladinho e feito com muito amor! — R$ 20,00 cada</p>
-  <div class="grid" id="grid-tradicional"></div>
+  <details class="secao">
+    <summary><span>🥣 Açaí na Garrafa — Tradicional</span><span class="seta">▼</span></summary>
+    <p class="sub">Cremoso, geladinho e feito com muito amor! — R$ 20,00 cada</p>
+    <div class="grid" id="grid-tradicional"></div>
+  </details>
 
-  <h2>🥣 Açaí na Garrafa — Especial</h2>
-  <p class="sub">Cremoso, geladinho e feito com muito amor! — R$ 23,00 cada</p>
-  <div class="grid" id="grid-especial"></div>
+  <details class="secao">
+    <summary><span>🥣 Açaí na Garrafa — Especial</span><span class="seta">▼</span></summary>
+    <p class="sub">Cremoso, geladinho e feito com muito amor! — R$ 23,00 cada</p>
+    <div class="grid" id="grid-especial"></div>
+  </details>
 
   <h2>📋 Cardápio completo</h2>
   <p class="sub">As fotos do nosso cardápio, do jeito que o pedido chega aí.</p>
@@ -135,7 +147,6 @@ footer{text-align:center;color:var(--cinza);font-size:13px;padding:20px}
     <button class="btn btn-print" id="btn-revisar">Revisar comanda</button>
     <div id="comanda" style="display:none"></div>
     <button class="btn btn-whats" id="btn-whats" style="display:none">Enviar pedido pelo WhatsApp</button>
-    <button class="btn btn-print" id="btn-print" style="display:none">🖨️ Imprimir comanda</button>
     <button class="btn btn-fechar" id="btn-fechar">Fechar</button>
   </div>
 </div>
@@ -276,7 +287,6 @@ document.getElementById("btn-ver-sacola").onclick = function(){
   atualizar();
   document.getElementById("comanda").style.display = "none";
   document.getElementById("btn-whats").style.display = "none";
-  document.getElementById("btn-print").style.display = "none";
   document.getElementById("modal-sacola").classList.add("aberto");
 };
 document.getElementById("btn-fechar").onclick = function(){ document.getElementById("modal-sacola").classList.remove("aberto"); };
@@ -286,15 +296,10 @@ document.getElementById("btn-revisar").onclick = function(){
   c.innerHTML = comandaHtml();
   c.style.display = "block";
   document.getElementById("btn-whats").style.display = "block";
-  document.getElementById("btn-print").style.display = "block";
   c.scrollIntoView({behavior:"smooth"});
 };
 document.getElementById("btn-whats").onclick = function(){
   window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(mensagem()), "_blank");
-};
-document.getElementById("btn-print").onclick = function(){
-  document.getElementById("print-area").innerHTML = comandaHtml();
-  window.print();
 };
 atualizar();
 </script>
