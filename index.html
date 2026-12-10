@@ -248,6 +248,7 @@ function taxaRotulo(){
   return sel.options[sel.selectedIndex].text;
 }
 function total(){
+  if(sacola.length === 0) return 0;
   return totalItens() + taxaEntrega();
 }
 function atualizarTaxa(){
