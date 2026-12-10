@@ -141,6 +141,11 @@ footer{text-align:center;color:var(--cinza);font-size:13px;padding:20px}
       <select id="modo"><option value="Retirada em Araxá">Retirada no local — Araxá</option><option value="Entrega em Araxá">Entrega em Araxá</option><option value="Campos Altos">Para levar para Campos Altos</option></select>
     </label><br><br>
     <label>Endereço (só se for entrega)<br><input type="text" id="endereco" placeholder="Rua, número, bairro, cidade"></label><br><br>
+    <div id="campo-taxa" style="display:none">
+      <label>Taxa de entrega — onde é?<br>
+        <select id="taxa"><option value="5">Pão de Açúcar — R$ 5,00</option><option value="10" selected>Outros bairros de Araxá — R$ 10,00</option><option value="12">Um pouco mais longe — R$ 12,00</option></select>
+      </label><br><br>
+    </div>
     <label>Pagamento<br>
       <select id="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão na entrega</option><option>Cartão na retirada</option></select>
     </label>
@@ -225,13 +230,29 @@ function card(p, tipo){
 BATATAS.forEach(function(p){ document.getElementById("grid-batatas").appendChild(card(p,"batata")); });
 TRAD.forEach(function(p){ document.getElementById("grid-tradicional").appendChild(card(p,"acai")); });
 ESP.forEach(function(p){ document.getElementById("grid-especial").appendChild(card(p,"acai")); });
-function total(){
+function totalItens(){
   var t = 0;
   sacola.forEach(function(it){
     var a = 0; it.adics.forEach(function(x){ a += x.preco; });
     t += (it.preco + a) * it.qtd;
   });
   return t;
+}
+function taxaEntrega(){
+  var modo = document.getElementById("modo").value;
+  if(modo !== "Entrega em Araxá") return 0;
+  return parseFloat(document.getElementById("taxa").value || "10");
+}
+function taxaRotulo(){
+  var sel = document.getElementById("taxa");
+  return sel.options[sel.selectedIndex].text;
+}
+function total(){
+  return totalItens() + taxaEntrega();
+}
+function atualizarTaxa(){
+  var modo = document.getElementById("modo").value;
+  document.getElementById("campo-taxa").style.display = modo === "Entrega em Araxá" ? "block" : "none";
 }
 function atualizar(){
   try{ localStorage.setItem("acai-mood-sacola", JSON.stringify(sacola)); }catch(e){}
@@ -265,7 +286,8 @@ function mensagem(){
     if(it.adics.length) linhas.push("  Adicionais: " + it.adics.map(function(x){ return x.nome; }).join(", "));
     if(it.obs) linhas.push("  OBS: " + it.obs);
   });
-  linhas.push("", "*Total dos itens: " + brl(total()) + "*", "Taxa de entrega: a combinar no WhatsApp", "", "Nome: " + nome, modo + (modo!=="Retirada em Araxá" && end ? ": " + end : ""), "Pagamento: " + pag);
+  var taxa = taxaEntrega();
+  linhas.push("", "Total dos itens: " + brl(totalItens()), taxa > 0 ? "Taxa de entrega (" + taxaRotulo() + "): " + brl(taxa) : "Taxa de entrega: a combinar no WhatsApp", "*Total: " + brl(total()) + "*", "", "Nome: " + nome, modo + (modo!=="Retirada em Araxá" && end ? ": " + end : ""), "Pagamento: " + pag);
   return linhas.join("\n");
 }
 function comandaHtml(){
@@ -280,7 +302,8 @@ function comandaHtml(){
     if(it.adics.length) h += "<div>Adicionais: " + it.adics.map(function(x){ return x.nome; }).join(", ") + "</div>";
     if(it.obs) h += '<div class="obs">OBS: '+it.obs.replace(/</g,"&lt;")+'</div>';
   });
-  h += "<hr><div><strong>Total dos itens: "+brl(total())+"</strong></div><div>Taxa de entrega: a combinar no WhatsApp</div><div>Nome: "+nome.replace(/</g,"&lt;")+"</div><div>"+modo+(modo!=="Retirada em Araxá" && end ? ": "+end.replace(/</g,"&lt;") : "")+"</div><div>Pagamento: "+pag+"</div>";
+  var taxa = taxaEntrega();
+  h += "<hr><div>Total dos itens: "+brl(totalItens())+"</div><div>" + (taxa > 0 ? "Taxa de entrega ("+taxaRotulo()+"): "+brl(taxa) : "Taxa de entrega: a combinar no WhatsApp") + "</div><div><strong>Total: "+brl(total())+"</strong></div><div>Nome: "+nome.replace(/</g,"&lt;")+"</div><div>"+modo+(modo!=="Retirada em Araxá" && end ? ": "+end.replace(/</g,"&lt;") : "")+"</div><div>Pagamento: "+pag+"</div>";
   return h;
 }
 document.getElementById("btn-ver-sacola").onclick = function(){
@@ -298,9 +321,12 @@ document.getElementById("btn-revisar").onclick = function(){
   document.getElementById("btn-whats").style.display = "block";
   c.scrollIntoView({behavior:"smooth"});
 };
+document.getElementById("modo").onchange = function(){ atualizarTaxa(); atualizar(); };
+document.getElementById("taxa").onchange = function(){ atualizar(); };
 document.getElementById("btn-whats").onclick = function(){
   window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(mensagem()), "_blank");
 };
+atualizarTaxa();
 atualizar();
 </script>
 </body>
